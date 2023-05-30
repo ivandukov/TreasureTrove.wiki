@@ -1,6 +1,11 @@
 # Preperations
 
 ## Installing Go
+Check, if you have installed go:
+```
+go version
+```
+
 ```console
 $ wget https://go.dev/dl/go1.20.4.linux-amd64.tar.gz
 $ tar -C /usr/local -xzf go1.20.4.linux-amd64.tar.gz
@@ -15,7 +20,10 @@ export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
 ```
 
-Check, if you have installed go:
+# Backend
+
+# Frontend
+Go to ```frontend/treasure-trove/``` and type:
 ```
-go version
+yarn run dev
 ```
