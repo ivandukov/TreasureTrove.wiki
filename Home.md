@@ -6,7 +6,8 @@ Check, if you have installed go:
 go version
 ```
 
-```console
+If not, use the following commands:
+```
 $ wget https://go.dev/dl/go1.20.4.linux-amd64.tar.gz
 $ tar -C /usr/local -xzf go1.20.4.linux-amd64.tar.gz
 $ sudo tar -C /usr/local -xzf go1.20.4.linux-amd64.tar.gz
