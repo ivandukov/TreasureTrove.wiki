@@ -24,7 +24,7 @@ export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
 # Backend
 
 # Frontend
-Go to ```frontend/treasure-trove/``` and type:
+To start the development server for the Web-App, go to ```frontend/treasure-trove/``` and run:
 ```
 yarn run dev
 ```
