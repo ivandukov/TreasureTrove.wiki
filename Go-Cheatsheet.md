@@ -1,39 +1,39 @@
-# Basics
-
-## Hello World
+# Hello World
 ```go
 package main
 
 import "fmt"
 
 func main() {
-    fmt.Println("Hello World)
+    fmt.Println("Hello World")
 }
 ```
 
-## Variables
+# Variables
 Variables declared without an explicit initial value are given their zero value.
-
+ 
 The zero value is:
 
-- ```0``` for numeric types,
-- ```false``` for the boolean type, and
-- ```""``` (the empty string) for strings.
+- ```0``` for numeric types
+- ```false``` for boolean type
+- ```""``` (empty string) for strings
+
 ```go
-package main
+// explicit type
+var a int = 1
 
-import "fmt"
+// implicit type
+b := 2     
 
-var a int
-
-func main() {
-    var b int = 1
-    c := true // implicit type
-}
+// declare multiple variables in one block
+var (
+    x bool   = false
+    y int    = 12
+    z string = "Hello"
+)
 ```
 
 ## Basic Types
-Go's basic types are:
 ```go
 bool
 
@@ -51,44 +51,40 @@ float32 float64
 
 complex64 complex128
 ```
-The following example shows variables of several types, and also that variable declarations may be "factored" into blocks, as with import statements:
+
+## Type Conversion
 ```go
-package main
+var a int = 42
+var b float64 = float64(a)
+```
 
-import "fmt"
+## Accessing type of variable
 
+```go
 var (
     a bool   = false
     b int    = 12
     c string = "Hello"
 )
 
-func main() {
-
-    fmt.Printf("Type: %T, Value: %v\n", a, a)
-    fmt.Printf("Type: %T, Value: %v\n", b, b)
-    fmt.Printf("Type: %T, Value: %v\n", c, c)
-
-    /** Output:
-     *  Type: bool, Value: false
-     *  Type: int, Value: 12
-     *  Type: string, Value: Hello
-     */
-}
+fmt.Printf("Type: %T, Value: %v\n", a, a)
+fmt.Printf("Type: %T, Value: %v\n", b, b)
+fmt.Printf("Type: %T, Value: %v\n", c, c)
+/** Output:
+ *  Type: bool, Value: false
+ *  Type: int, Value: 12
+ *  Type: string, Value: Hello
+ */
 ```
 
 ## Constants
-Constants are declared like variables, but with the ```const``` keyword. They can be character, string, boolean, or numeric values. Constants cannot be declared using the ```:=``` syntax.
+Constants cannot be declared using the ```:=``` syntax.
 ```go
 const pi = 3.14
 ```
 
-## Functions
+# Functions
 ```go
-package main 
-
-import "fmt"
-
 func add(x int, y int) int {
     return x + y
 }
@@ -100,10 +96,6 @@ func main() {
 
 ## Multiple Returns
 ```go
-package main 
-
-import "fmt"
-
 func swap(x string, y string) (string, string) {
     return y, x
 }
@@ -115,12 +107,10 @@ func main() {
 ```
 
 ## Naked Return
-Go's return values may be named. If so, they are treated as variables defined at the top of the function. A return statement without arguments returns the named return values. This is known as a "naked" return. Naked return statements should be used only in short functions, as with the example shown here. They can harm readability in longer functions.
+Go's return values may be named. 
+If so, they are treated as variables defined at the top of the function. A return statement without arguments returns these named return values (Naked Return). Naked return statements should be used only in short functions, as with the example shown here as they can harm readability in longer functions.
+
 ```go
-package main
-
-import "fmt"
-
 func split(sum int) (x int, y int) {
     x = sum * 4 / 9
     y = sum - x
@@ -135,13 +125,6 @@ func main() {
 ## Function values
 Functions are values too. They can be passed around just like other values. 
 ```go
-package main
-
-import (
-    "fmt"
-    "math"
-)
-
 func compute(fn func(float64, float64) float64) float64 {
     return fn(3, 4)
 }
@@ -162,14 +145,14 @@ func main() {
 
 # Control Statements
 
-## for-Loop
+## for loop
 ```go
 for i := 0; i < 10; i++ {
     // do something
 }
 ```
 
-## while-Loop
+## while loop
 Go does not have a ```while```-keyword. Instead we use ```for```:
 ```go
 sum := 1
@@ -179,7 +162,7 @@ for sum < 1000 {
 fmt.Println(sum)
 ```
 
-## Endless Loop
+## Endless loop
 ```go
 for {
     // do something
@@ -195,8 +178,9 @@ if sum > 100 {
 }
 ```
 
-## switch-case
+## switch case
 ```go
+// normal switch case
 switch i {
     case "A":
         // do something
@@ -207,15 +191,24 @@ switch i {
     default: 
         // do something
 }
+
+// you can also make comparisons in switch cases
+var num = 42
+switch {
+    case num < 42:
+        // do something
+    case num == 42: 
+        // do something
+    case num > 42:
+        // do semthing
+}
 ```
 
 ## defer
 A defer statement defers the execution of a function until the surrounding function returns. The deferred call's arguments are evaluated immediately, but the function call is not executed until the surrounding function returns.
 ```go
-func main() {
-    defer fmt.Println("world")
-    fmt.Println("Hello")
-}
+defer fmt.Println("world")
+fmt.Println("Hello")
 ```
 
 Output:
@@ -228,16 +221,15 @@ World
 ## Stacked defers
 Deferred function calls are pushed onto a stack. When a function returns, its deferred calls are executed in last-in-first-out order.
 ```go
-func main() {
-    fmt.Println("counting")
-    for i := 0; i < 10; i++ {
-        defer fmt.Println(i)
-    }
-    fmt.Println("done")
+fmt.Println("counting")
+for i := 0; i < 10; i++ {
+    defer fmt.Println(i)
 }
+fmt.Println("done")
 ```
 
 Output:
+
 ```
 counting
 done
@@ -253,9 +245,7 @@ done
 0
 ```
 
-# Complex Structures
-
-## Pointeres
+# Pointeres
 ```go
 i := 42
 j := 2701
@@ -263,60 +253,38 @@ j := 2701
 p := %i         // point to i
 fmt.Println(*p) // output: 42
 
-*p = 21        // set i through the pointer
+*p = 21        // access i by pointer
 fmt.PrintLn(i) // output: 21
 
 p = &j         // point to j
-*p = *p / 37   // manipulate the value
+*p = *p / 37   // access j by pointer
 fmt.Println(j) // output: 73
 ```
 
-## Struct
+# Arrays & Slices
+
+## Array
 ```go
-package main
-import "fmt"
+var arr [3]int // declare array with length 3
+arr[0] = 1     // set first element
+i := arr[0]    // read first element
 
-type MyStruct struct {
-    x int
-    y int
-}
-
-func main() {
-
-    myStruct := MyStruct{1, 2}
-    myStruct.x = 4
-    fmt.Println(myStruct.x) // output: 4
-
-    p : = &myStruct
-    p.x = 123
-}
+// declare and initialize
+var primes = [6]int {2, 3, 5, 7, 11, 13}
 ```
 
-Struct fields can be accessed through a struct pointer.
-To access the field ```x``` of a struct when we have the struct pointer ```p``` we could write ```(*p).x```. However, that notation is cumbersome, so the language permits us instead to write just p.x, without the explicit dereference:
-
-# Arrays
-```go
-var arr [2]string
-arr[0] = "Hello"
-arr[1] = "World"
-
-primes := [6]int{2, 3, 5, 7, 11, 13}
-```
-
-# Slices
-An array has a fixed size. A slice, on the other hand, is a dynamically-sized container. 
+## Slice
+A slice is a dynamically-sized container. An array has a fixed size.
 
 ```go
 mySlice := make([]int, 0, 3)
 ```
 
-## Slices and Arrays
 Slices provide a flexible view into the elements of an array.
 A slice returns a range of elements within an array and excludes the last one:
 
 ```go
-primes := [6]int{2, 3, 5, 7, 11, 13} // Array
+var primes = [6]int {2, 3, 5, 7, 11, 13} // Array
 
 var mySlice[]int = primes[1:4] // Slice
 
@@ -326,7 +294,7 @@ fmt.Println(mySlice) // Output: [3 5 7]
 Changing the elments of a slice modifies the corresponding elements of its underlying aray:
 ```go
 // Array with 4 strings:
-pokemons := [4]string {
+var pokemons = [4]string {
     "Pikachu",
     "Glumanda",
     "Schiggy",
@@ -334,8 +302,8 @@ pokemons := [4]string {
 }
 
 // Declare 2 Slices:
-a := pokemons[0:2]
-b := pokemons[1:3]
+var a = pokemons[0:2]
+var b = pokemons[1:3]
 fmt.Println(a, b)     // Output: [Pikachu Glumanda] [Glumanda Schiggy]
 
 b[0] = "Glutexo"
@@ -346,7 +314,7 @@ fmt.Println(pokemons) // Output: [Pikachu Glutexo Schiggy Bisasam]
 
 ## Slice literals
 ```go
-mySlice := []struct {
+var mySlice = []struct {
     i int
     b bool
 } {
@@ -395,7 +363,7 @@ The capacity of a slice is the number of elements in the underlying array, count
 mySlice := make([]int, 5)
 ```
 
-## Map
+# Map
 ```go
 var myMap map[string]int
 myMap["foo"] = 42
@@ -407,30 +375,52 @@ if ok {
 }
 ```
 
-# Methods
-
-## Methods
-Go does not have classes. However, you can define methods on types. A method is a function with a special receiver argument. 
+# Struct
 ```go
-type Vertex struct {
-    x float64
-    y float64
-}
+package main
+import "fmt"
 
-func (v Vertex) abs() float64 {
-    return math.Sqrt(v.x * v.x + v.y * v.y)
+type MyStruct struct {
+    x int
+    y int
 }
 
 func main() {
-    v := Vertex{3, 4}
-    fmt.Println(v.abs()) // 5
+
+    var myStruct = MyStruct{1, 2}
+    myStruct.x = 4
+    fmt.Println(myStruct.x) // output: 4
+
+    var p = &myStruct
+    p.x = 42
 }
 ```
 
-Remember: a method is just a function with a receiver argument. Here's Abs written as a regular function with no change in functionality. 
+Struct fields can be accessed through a struct pointer.
+To access the field ```x``` of a struct when we have the struct pointer ```p``` we could write ```(*p).x```. However, that notation is cumbersome, so the language permits us instead to write just p.x, without the explicit dereference:
+
+## Methods
+Go does not have classes. We can define methods on types. A method is a function with a special receiver argument. 
 ```go
-func abs(v Vertex) float64 {
-    return math.Sqrt(v.x * v.x + v.y * v.y)
+type Person struct {
+    firstName string
+    lastName string
+}
+
+func (person Person) toString() string {
+    return person.firstName + " " + person.lastName
+}
+
+func main() {
+    var person = Person{"Gordon", "Freeman"}
+    fmt.Println(person.toString())
+}
+```
+
+> 💡 **Tip:** A method is just a function with a receiver argument. Here's ```toString``` written as a regular function with no change in functionality:
+```go
+func toString(person Person) string {
+    return person.firstName + " " + person.lastName
 }
 ```
 
@@ -466,4 +456,3 @@ func main() {
     fmt.Println(v.abs()) // 50
 }
 ```
-
