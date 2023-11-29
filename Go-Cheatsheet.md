@@ -245,20 +245,19 @@ done
 0
 ```
 
-# Pointeres
+# Pointers
 ```go
-i := 42
-j := 2701
+var i int = 42
+var j int = 12
 
-p := %i         // point to i
+var p *int = &i // point to i
 fmt.Println(*p) // output: 42
-
-*p = 21        // access i by pointer
-fmt.PrintLn(i) // output: 21
+*p = 21         // access i by pointer
+fmt.PrintLn(i)  // output: 21
 
 p = &j         // point to j
-*p = *p / 37   // access j by pointer
-fmt.Println(j) // output: 73
+*p /= 2        // access j by pointer
+fmt.Println(j) // output: 6
 ```
 
 # Arrays & Slices
@@ -267,17 +266,23 @@ fmt.Println(j) // output: 73
 ```go
 var arr [3]int // declare array with length 3
 arr[0] = 1     // set first element
-i := arr[0]    // read first element
+var i int = arr[0] // read first element
 
 // declare and initialize
 var primes = [6]int {2, 3, 5, 7, 11, 13}
 ```
 
 ## Slice
-A slice is a dynamically-sized container. An array has a fixed size.
+Unlike Arrays, which have a fixed length, slices have a dynamic length.
 
 ```go
-mySlice := make([]int, 0, 3)
+// declare an empty slice
+var mySlice = []int
+
+// declare an empty slice using make 
+// with 0 as initial length 
+// and 3 as max. number of elements the slice can hold without allocating more memory (capacity)
+var mySlice = make([]int, 0, 3)
 ```
 
 Slices provide a flexible view into the elements of an array.
@@ -286,14 +291,14 @@ A slice returns a range of elements within an array and excludes the last one:
 ```go
 var primes = [6]int {2, 3, 5, 7, 11, 13} // Array
 
-var mySlice[]int = primes[1:4] // Slice
+var mySlice[]int = primes[1:4] // get 1st to 4th elements and save it as a slice
 
 fmt.Println(mySlice) // Output: [3 5 7]
 ```
 
 Changing the elments of a slice modifies the corresponding elements of its underlying aray:
 ```go
-// Array with 4 strings:
+// Declare array with 4 strings:
 var pokemons = [4]string {
     "Pikachu",
     "Glumanda",
@@ -344,17 +349,6 @@ a[0:10]
 a[:10]
 a[0:]
 a[:]
-```
-
-## Slice length and capacity
-A slice has both a length and a capacity.
-
-The length of a slice is the number of elements it contains.
-
-The capacity of a slice is the number of elements in the underlying array, counting from the first element in the slice.
-
-```go
-
 ```
 
 ## Creating Slices with make
