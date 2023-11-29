@@ -1,4 +1,4 @@
-# Preperations
+# Project Setup
 
 ## Installing Go
 Check, if you have installed go:
