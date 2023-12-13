@@ -22,6 +22,15 @@ export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
 ```
 
 # Backend
+From the command line in the directory containing ```docker-compose.yml```, type the following in order to run the PostgreSQL Database: 
+```
+docker compose up
+```
+Then, go to ```backend``` and type:
+```
+go run .
+```
+Now you can make HTTP-Requests from localhost to the database. 
 
 # Frontend
 To start the development server for the Web-App, go to ```frontend/treasure-trove/``` and run:
