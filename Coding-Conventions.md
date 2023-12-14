@@ -22,3 +22,20 @@ function foo(p1, p2) {
 # Naming Conventions
 
 # Commit messages
+For further information, please see read the <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits Specification</a>
+
+Each commit message consists of a **header**, a **body** and a **footer**. The header has a special format that includes a type, a scope and a short description:
+```
+<type>(<scope>): <description>
+<BLANK LINE>
+<body>
+<BLANK LINE>
+<footer>
+```
+
+## Types
+- **build:**
+- **fix:** a bug fix in our codebase
+- **feat:** introduction of a new feature to our codebase
+- **refactor:**
+- **test:**
