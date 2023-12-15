@@ -30,7 +30,7 @@ Then, go to ```backend``` and type:
 ```
 go run .
 ```
-Now you can make HTTP-Requests from localhost to the database. 
+Now you can send HTTP-Requests to the database. If you are using VSCode, we recommend extensions such as <a href="https://www.thunderclient.com/">Thunder Client</a>
 
 # Frontend
 To start the development server for the Web-App, go to ```frontend/treasure-trove/``` and run:
