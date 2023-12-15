@@ -1,16 +1,38 @@
+> *Any fool can write code that a computer can understand.  
+> Good programmers write code that humans can understand.*   
+> ~ Martin Fowler
+
 # Comment Style
 
 ## Go
+Unfortunately, Golang does not have a commenting style similar to that of javadoc.
+```go
+// Functionname: foo
+//
+// Description: This is an example description
+// 
+// Parameter(s):
+//   - p1: an integer variable
+//   - p2: another integer variable
+// 
+// Returns: the sum of both parameters
+func foo(p1 int, p2 int) {
+
+    return p1 + p2
+}
+```
 
 ## TypeScript
 
 ### Functions
+
+When documenting Typescript code, we use the javadoc style: 
 ```typescript
 /**
- * This is the description of the function
+ * This is a description.
  * @param {string} p1 - a string containing something
  * @param {string} p2 - a string containing something
- * @returns {string} this is the result
+ * @returns {string} a string containing the result
  */
 function foo(p1, p2) {
 
@@ -19,7 +41,21 @@ function foo(p1, p2) {
 ```
 # Indentation Style
 
+For single line ```if``` and ```while``` statements, we use brackets.
+```typescript
+// Bad
+if(something)
+    // Do something
+
+// Good
+if(something) {
+    // Do something
+}
+```
+
 # Naming Conventions
+We strongly recommend to use descriptive variable names. A single letter variable for example is not clear enough (except for cases such as ```i``` in ```for``` loops). 
+
 
 # Commit messages
 For further information, please see read the <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits Specification</a>
