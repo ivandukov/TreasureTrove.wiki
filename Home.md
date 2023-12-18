@@ -32,6 +32,20 @@ go run .
 ```
 Now you can send HTTP-Requests to the database. If you are using VSCode, we recommend extensions such as <a href="https://www.thunderclient.com/">Thunder Client</a>
 
+
+## Static Code Analysis
+We use <a href="https://staticcheck.dev/docs/">Staticcheck</a> as tool for static code analysis.
+
+If you want to manually run the static code analysis for all packages, type: 
+```
+staticcheck ./...
+```
+
+You can also run it for a single package with:
+```
+staticcheck .
+```
+
 # Frontend
 To start the development server for the Web-App, go to ```frontend/treasure-trove/``` and run:
 ```
