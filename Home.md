@@ -32,6 +32,11 @@ go run .
 ```
 Now you can send HTTP-Requests to the database. If you are using VSCode, we recommend extensions such as <a href="https://www.thunderclient.com/">Thunder Client</a>
 
+## Test
+To run all tests, type:
+```
+go test -v ./tests
+```
 
 ## Static Code Analysis
 We use <a href="https://staticcheck.dev/docs/">Staticcheck</a> as tool for static code analysis.
