@@ -7,10 +7,8 @@
 ## Go
 Unfortunately, Golang does not have a commenting style similar to that of javadoc.
 ```go
-// Functionname: foo
-//
-// Description: This is an example description
-// 
+// [Functionname] does this and that... 
+//  
 // Parameter(s):
 //   - p1: an integer variable
 //   - p2: another integer variable
