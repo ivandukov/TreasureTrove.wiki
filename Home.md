@@ -52,6 +52,11 @@ staticcheck .
 ```
 
 # Frontend
+To install missing dependencies, run:
+```
+yarn
+```
+
 To start the development server for the Web-App, go to ```frontend/treasure-trove/``` and run:
 ```
 yarn run dev
