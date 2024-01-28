@@ -35,7 +35,7 @@ Now you can send HTTP-Requests to the database. If you are using VSCode, we reco
 ## Test
 To run all tests, type:
 ```
-go test -v ./tests
+go test -v ./test
 ```
 
 ## Static Code Analysis
