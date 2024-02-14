@@ -30,7 +30,7 @@ Then, go to ```backend``` and type:
 ```
 go run .
 ```
-Now you can send HTTP-Requests to the database. If you are using VSCode, we recommend extensions such as <a href="https://www.thunderclient.com/">Thunder Client</a>
+Now you can send HTTP-Requests to the database. In order to send HTTP-Requests, we recommend tools such as [Postman](https://www.postman.com/) or [Thunder Client](https://www.thunderclient.com/)
 
 ## Test
 To run all tests, type:
@@ -39,7 +39,7 @@ go test -v ./test
 ```
 
 ## Static Code Analysis
-We use <a href="https://staticcheck.dev/docs/">Staticcheck</a> as tool for static code analysis.
+We use [Staticcheck](https://staticcheck.dev/docs/")
 
 If you want to manually run the static code analysis for all packages, type: 
 ```
