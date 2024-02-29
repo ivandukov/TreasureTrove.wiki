@@ -1,4 +1,4 @@
-# Project Setup
+# Backend 
 
 ## Installing Go
 Check, if you have installed go:
@@ -21,7 +21,7 @@ export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
 ```
 
-# Backend
+## Starting Database
 From the command line in the directory containing ```docker-compose.yml```, type the following in order to run the PostgreSQL Database: 
 ```
 docker compose up
@@ -30,9 +30,9 @@ Then, go to ```backend``` and type:
 ```
 go run .
 ```
-Now you can send HTTP-Requests to the database. In order to send HTTP-Requests, we recommend tools such as [Postman](https://www.postman.com/) or [Thunder Client](https://www.thunderclient.com/)
+Now you can send HTTP-Requests to the database. In order to send HTTP-Requests, we recommend using tools such as [Postman](https://www.postman.com/) or [Thunder Client](https://www.thunderclient.com/)
 
-## Test
+## Running Tests
 To run all tests, type:
 ```
 go test -v ./test
