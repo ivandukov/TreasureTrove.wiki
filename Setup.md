@@ -1,6 +1,6 @@
 # Backend 
 
-## Installing Go
+### Installing Go
 Check, if you have installed go:
 ```
 go version
@@ -21,7 +21,7 @@ export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
 ```
 
-## Starting Database
+### Starting Database
 From the command line in the directory containing ```docker-compose.yml```, type the following in order to run the PostgreSQL Database: 
 ```
 docker compose up
@@ -32,13 +32,13 @@ go run .
 ```
 Now you can send HTTP-Requests to the database. In order to send HTTP-Requests, we recommend using tools such as [Postman](https://www.postman.com/) or [Thunder Client](https://www.thunderclient.com/)
 
-## Running Tests
+### Running Tests
 To run all tests, type:
 ```
 go test -v ./test
 ```
 
-## Static Code Analysis
+### Static Code Analysis
 We use [Staticcheck](https://staticcheck.dev/docs/")
 
 If you want to manually run the static code analysis for all packages, type: 
