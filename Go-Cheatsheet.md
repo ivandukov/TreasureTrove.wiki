@@ -33,7 +33,7 @@ var (
 )
 ```
 
-## Basic Types
+### Basic Types
 ```go
 bool
 
@@ -52,13 +52,13 @@ float32 float64
 complex64 complex128
 ```
 
-## Type Conversion
+### Type Conversion
 ```go
 var a int = 42
 var b float64 = float64(a)
 ```
 
-## Accessing type of variable
+### Accessing type of variable
 
 ```go
 var (
@@ -77,7 +77,7 @@ fmt.Printf("Type: %T, Value: %v\n", c, c)
  */
 ```
 
-## Constants
+### Constants
 Constants cannot be declared using the ```:=``` syntax.
 ```go
 const pi = 3.14
@@ -94,7 +94,7 @@ func main() {
 }
 ```
 
-## Multiple Returns
+### Multiple Returns
 ```go
 func swap(x string, y string) (string, string) {
     return y, x
@@ -106,7 +106,7 @@ func main() {
 }
 ```
 
-## Naked Return
+### Naked Return
 Go's return values may be named. 
 If so, they are treated as variables defined at the top of the function. A return statement without arguments returns these named return values (Naked Return). Naked return statements should be used only in short functions, as with the example shown here as they can harm readability in longer functions.
 
@@ -122,7 +122,7 @@ func main() {
 }
 ```
 
-## Function values
+### Function values
 Functions are values too. They can be passed around just like other values. 
 ```go
 func compute(fn func(float64, float64) float64) float64 {
@@ -145,14 +145,14 @@ func main() {
 
 # Control Statements
 
-## for loop
+### for loop
 ```go
 for i := 0; i < 10; i++ {
     // do something
 }
 ```
 
-## while loop
+### while loop
 Go does not have a ```while```-keyword. Instead we use ```for```:
 ```go
 sum := 1
@@ -162,14 +162,14 @@ for sum < 1000 {
 fmt.Println(sum)
 ```
 
-## Endless loop
+### Endless loop
 ```go
 for {
     // do something
 }
 ```
 
-## if-Statement
+### if-Statement
 ```go
 if sum > 100 {
     // do something
@@ -178,7 +178,7 @@ if sum > 100 {
 }
 ```
 
-## switch case
+### switch case
 ```go
 // normal switch case
 switch i {
@@ -204,7 +204,7 @@ switch {
 }
 ```
 
-## defer
+### defer
 A defer statement defers the execution of a function until the surrounding function returns. The deferred call's arguments are evaluated immediately, but the function call is not executed until the surrounding function returns.
 ```go
 defer fmt.Println("world")
@@ -218,7 +218,7 @@ Hello
 World
 ```
 
-## Stacked defers
+### Stacked defers
 Deferred function calls are pushed onto a stack. When a function returns, its deferred calls are executed in last-in-first-out order.
 ```go
 fmt.Println("counting")
@@ -262,7 +262,7 @@ fmt.Println(j) // output: 6
 
 # Arrays & Slices
 
-## Array
+### Array
 ```go
 var arr [3]int // declare array with length 3
 arr[0] = 1     // set first element
@@ -272,7 +272,7 @@ var i int = arr[0] // read first element
 var primes = [6]int {2, 3, 5, 7, 11, 13}
 ```
 
-## Slice
+### Slice
 Unlike Arrays, which have a fixed length, slices have a dynamic length.
 
 ```go
@@ -317,7 +317,7 @@ fmt.Println(a, b)     // Output: [Pikachu Glutexo] [Glutexo Schiggy]
 fmt.Println(pokemons) // Output: [Pikachu Glutexo Schiggy Bisasam]
 ```
 
-## Slice literals
+### Slice literals
 ```go
 var mySlice = []struct {
     i int
@@ -334,7 +334,7 @@ var mySlice = []struct {
 fmt.Println(mySlice) // Output: [{2 true} {3 false} {5 true} {7 true} {11 false} {13 true}]
 ```
 
-## Slice defaults
+### Slice defaults
 When slicing, you may omit the high or low bounds to use their defaults instead. 
 
 The default is zero for the low bound and the length of the slice for the high bound.
@@ -351,7 +351,7 @@ a[0:]
 a[:]
 ```
 
-## Creating Slices with make
+### Creating Slices with make
 
 ```go
 mySlice := make([]int, 5)
@@ -393,7 +393,7 @@ func main() {
 Struct fields can be accessed through a struct pointer.
 To access the field ```x``` of a struct when we have the struct pointer ```p``` we could write ```(*p).x```. However, that notation is cumbersome, so the language permits us instead to write just p.x, without the explicit dereference:
 
-## Methods
+### Methods
 Go does not have classes. We can define methods on types. A method is a function with a special receiver argument. 
 ```go
 type Person struct {
@@ -418,7 +418,7 @@ func toString(person Person) string {
 }
 ```
 
-## Pointer receivers
+### Pointer receivers
 We can declare methods with pointer receivers. This means the receiver type has the literal syntax ```*T``` for some type ```T```. (Also, ```T``` cannot itself be a pointer such as ```*int```.) 
 
 Methods with pointer receivers can modify the value to which the receiver points (as scale does here). Since methods often need to modify their receiver, pointer receivers are more common than value receivers. 
