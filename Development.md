@@ -68,6 +68,48 @@ func foo(p1 int, p2 int) {
 
 # TypeScript
 
+### General Tips
+Try to avoid nesting components within each other. Every time the parent component is rendered, it will also redefine the child component, which means it gets a new memory adress and that can lead to performance issues and unpredictable behaviour.  
+Bad: 
+```typescript
+function Parent() {
+
+   function Child() {
+      return (
+         <>
+            <Button>Save</Button>
+         </>
+      );
+   }
+
+   return (
+      <>
+         <Child/>
+      </>
+   );
+}
+```
+
+Good: 
+```typescript
+function Child() {
+   return (
+      <>
+         <Button>Save</Button>
+      </>
+   );
+}
+
+function Parent() {
+   
+   return (
+      <>
+         <Child/>
+      </>
+   );
+}
+```
+
 ### Documentation
 When documenting Typescript code, we use the javadoc style: 
 ```typescript
