@@ -68,7 +68,7 @@ func foo(p1 int, p2 int) {
 
 # TypeScript
 
-### General Tips
+### Avoid Nesting
 Try to avoid nesting components within each other. Every time the parent component is rendered, it will also redefine the child component, which means it gets a new memory adress and that can lead to performance issues and unpredictable behaviour.  
 Bad: 
 ```typescript
@@ -107,6 +107,29 @@ function Parent() {
          <Child/>
       </>
    );
+}
+```
+
+### Use Interfaces for Parameters
+If you have too many parameters for a component, it can look all messy in the code. Try declaring an interface for it
+
+Bad:
+```typescript
+function MyComponent({firstName, lastName, id} : {firstName: string, lastName: string, id: int}) {
+    
+}
+```
+
+Good:
+```typescript
+interface MyComponentProperties {
+   firstName: string;
+   lastName: string;
+   id: int;
+}
+
+function MyComponent({firstName, lastName, id} : MyComponentProperties) {
+
 }
 ```
 
