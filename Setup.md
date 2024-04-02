@@ -39,7 +39,7 @@ go test -v ./test
 ```
 
 ### Static Code Analysis
-We use [Staticcheck]("https://staticcheck.dev/")
+We use [Staticcheck](https://staticcheck.io/docs/). It will print any issues it finds, or nothing at all if your code is clean.
 
 If you want to manually run the static code analysis for all packages, type: 
 ```
