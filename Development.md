@@ -134,7 +134,7 @@ function MyComponent({firstName, lastName, id} : MyComponentProperties) {
 ```
 
 ### Documentation
-When documenting Typescript code, we use the javadoc style: 
+When documenting Typescript code, we use the javadoc style (See also the official [JSDoc Reference](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html#type)): 
 ```typescript
 /**
  * This is a description.
@@ -207,9 +207,13 @@ if(something) {
 Always use ```const``` or ```let``` to declare variables. Use const by default, unless a variable needs to be reassigned. Never use ```var```.
 ```const``` and ```let``` are block scoped, like variables in most other languages. ```var``` in JavaScript is function scoped, which can cause difficult to understand bugs. Don't use it.
 
+### Comments
+
+Though a pain to write, comments are absolutely vital to keeping our code readable. But remember: while comments are very important, the best code is self-documenting. Giving sensible names to types and variables is much better than using obscure names that you must then explain through 
+comments. When writing your comments, write for your audience: the next contributor who will need to understand 
+your code. Be generous — the next one may be you!
 
 ### Naming Conventions
-We strongly recommend to use descriptive variable names. A single letter variable for example is not clear enough (except for cases such as ```i``` in ```for``` loops). 
 
-### Comments
+We strongly recommend to use descriptive variable names. Self-describing code doesn't need a comment. A single letter variable for example is not clear enough (except for cases such as ```i``` in ```for``` loops). 
 
