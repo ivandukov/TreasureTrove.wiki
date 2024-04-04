@@ -133,6 +133,27 @@ function MyComponent({firstName, lastName, id} : MyComponentProperties) {
 }
 ```
 
+### Avoid Assignment in conditions
+
+Please avoid any declaration or assignment of variabes inside a condition. This makes the code unecessarily complicated and hard to read.   
+Bad:
+```typescript
+let i: number;
+
+if (i = 1) {
+    console.log("This will always print because the condition is always true.");
+}
+```
+
+Good:
+```typescript
+let i: number;
+
+if (i != null) {
+    console.log("This will always print because the condition is always true.");
+}
+```
+
 ### Documentation
 When documenting Typescript code, we use the javadoc style (See also the official [JSDoc Reference](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html#type)): 
 ```typescript
