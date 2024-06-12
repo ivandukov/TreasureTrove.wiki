@@ -33,7 +33,7 @@ go run .
 Now you can send HTTP-Requests to the database. In order to send HTTP-Requests, we recommend using tools such as [Postman](https://www.postman.com/) or [Thunder Client](https://www.thunderclient.com/)
 
 ### Running Tests
-To run all tests, type:
+To run all tests, run
 ```
 go test -v ./test
 ```
@@ -41,7 +41,7 @@ go test -v ./test
 ### Static Code Analysis
 We use [Staticcheck](https://staticcheck.io/docs/). It will print any issues it finds, or nothing at all if your code is clean.
 
-If you want to manually run the static code analysis for all packages, type: 
+If you want to manually run the static code analysis for all packages, run
 ```
 staticcheck ./...
 ```
@@ -52,12 +52,12 @@ staticcheck .
 ```
 
 # Frontend
-To install missing dependencies, run:
+To install missing dependencies, run
 ```
-yarn
+yarn install
 ```
 
-To start the development server for the Web-App, go to ```frontend/treasure-trove/``` and run:
+To start the development server for the Web-App, go to ```frontend/treasure-trove/``` and run
 ```
 yarn run dev
 ```
