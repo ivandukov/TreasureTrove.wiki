@@ -2,11 +2,10 @@
 > Good programmers write code that humans can understand.*   
 > ~ Martin Fowler
 
-
 # Git
 
 ### Submitting an Issue
-Before you submit an issue, please search the issue tracker, maybe an issue for your problem already exists and the discussion might inform you of workarounds readily available.
+Before you submit an issue, please search the issue tracker, maybe an issue for your problem already exists and the discussion might inform you of workarounds readily available. Please also try to keep issues small and concise. Too big issues make it hard to keep track the progress. 
 
 ### Commit messages
 
@@ -33,7 +32,7 @@ The logic in GiveawayController was improved via the Command Design Pattern
 
 If you're using the command line, you can add additional "-m" options, in order to create a space between header, body and footer:
 ```console
-$ git commit -m "refactor(backend): Refactored main.go and documented code" -m "The logic in GiveawayController was improved via the Command Design Pattern " -m "#1, #2, #3 "
+$ git commit -m "refactor(backend): refactored main.go and documented code" -m "The logic in GiveawayController was improved via the Command Design Pattern " -m "#1, #2, #3 "
 ```
 
 ### Commit Types
