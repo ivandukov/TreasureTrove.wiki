@@ -8,7 +8,6 @@
 Before you submit an issue, please search the issue tracker, maybe an issue for your problem already exists and the discussion might inform you of workarounds readily available. Please also try to keep issues small and concise. Too big issues make it hard to keep track the progress. 
 
 ### Commit messages
-
 Each commit message consists of a **header**, a **body** and a **footer**:
 ```
 <type>(<scope>): <description>
@@ -20,6 +19,12 @@ Each commit message consists of a **header**, a **body** and a **footer**:
 - The header has a special format that includes a type, a scope and a short description.
 - The body should include the motivation for the change and contrast this with previous behavior.
 - The footer should contain a reference to an issue if any.
+
+### Branches
+When opening a new branch, please use the following notation:
+```
+feat/<issue-number>
+```
 
 ### Commit Example
 ```
