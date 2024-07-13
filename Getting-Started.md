@@ -69,7 +69,7 @@ yarn run dev
 ### Format 
 We use [Prettier](https://prettier.io/) for formatting: 
 ```
-yarn prettier . --write
+yarn prettier . --write --tab-width 4
 ```
 
 ### Lint
