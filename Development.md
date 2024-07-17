@@ -5,10 +5,17 @@
 # Git
 
 ### Submitting an Issue
-Before you submit an issue, please search the issue tracker, maybe an issue for your problem already exists and the discussion might inform you of workarounds readily available. Please also try to keep issues small and concise. Too big issues make it hard to keep track the progress. 
+Before you submit an issue, please search the issue tracker, maybe an issue for your problem already exists and the discussion might inform you of workarounds readily available. 
+Please also try to keep issues small and concise. 
+Too big issues make it hard to keep track of the progress. 
 
 ### Commit messages
-Each commit message consists of a **header**, a **body** and a **footer**:
+Each commit message should consist of three parts:
+
+- **header**: type, scope and short description of the change
+- **body**: motivation for the change and how it contrasts with previous behavior
+- **footer**: reference to an issue
+
 ```
 <type>(<scope>): <description>
 <BLANK LINE>
@@ -16,9 +23,6 @@ Each commit message consists of a **header**, a **body** and a **footer**:
 <BLANK LINE>
 <footer>
 ```
-- The header has a special format that includes a type, a scope and a short description.
-- The body should include the motivation for the change and contrast this with previous behavior.
-- The footer should contain a reference to an issue if any.
 
 ### Branches
 When opening a new branch, please use the following notation:
@@ -28,16 +32,16 @@ feat/<issue-number>
 
 ### Commit Example
 ```
-refactor(backend): Refactored main.go and documented code
+refactor(backend): refactored main.go and documented code
 
 The logic in GiveawayController was improved via the Command Design Pattern 
 
 #1, #2, #3 
 ```
 
-If you're using the command line, you can add additional "-m" options, in order to create a space between header, body and footer:
+If you're using the command line, you can add additional ```"-m"``` options to create a space between header, body and footer:
 ```console
-$ git commit -m "refactor(backend): refactored main.go and documented code" -m "The logic in GiveawayController was improved via the Command Design Pattern " -m "#1, #2, #3 "
+$ git commit -m "refactor(backend): refactored main.go and documented code" -m "The logic in GiveawayController was improved via the Command Design Pattern" -m "#1, #2, #3"
 ```
 
 ### Commit Types
@@ -50,12 +54,15 @@ $ git commit -m "refactor(backend): refactored main.go and documented code" -m "
 - **perf:** A code change that improves performance
 
 ### Further information
-For further information, please read the <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits Specification</a> and [Angular guidelines](https://github.com/angular/angular/blob/22b96b9/CONTRIBUTING.md#-commit-message-guidelines)
+For further information, you can check out the following links:
+- [Conventional Commits Specification](https://www.conventionalcommits.org/en/v1.0.0/)
+- [Angular guidelines](https://github.com/angular/angular/blob/22b96b9/CONTRIBUTING.md#-commit-message-guidelines)
 
 # Go
 
 ### Comments
-Unfortunately, Golang does not have a commenting style similar to that of javadoc.
+Unfortunately, Golang does not have a standard documentation style similar to that of javadoc.
+You can document your code this way:
 ```go
 // [Functionname] does this and that... 
 //  
@@ -73,7 +80,8 @@ func foo(p1 int, p2 int) {
 # TypeScript
 
 ### Avoid Nesting
-Try to avoid nesting components within each other. Every time the parent component is rendered, it will also redefine the child component, which means it gets a new memory adress and that can lead to performance issues and unpredictable behaviour.  
+Try to avoid nesting components within each other. 
+Every time the parent component is rendered, it will also redefine the child component, which means it gets a new memory adress and that can lead to performance issues and unpredictable behaviour.  
 Bad: 
 ```typescript
 function Parent() {
@@ -115,7 +123,8 @@ function Parent() {
 ```
 
 ### Use Interfaces for Parameters
-If you have too many parameters for a component, it can look all messy in the code. Try declaring an interface for it
+If you have too many parameters for a component, it can make the code look messy. 
+Instead, try declaring an interface for it.
 
 Bad:
 ```typescript
@@ -139,13 +148,14 @@ function MyComponent({firstName, lastName, id} : MyComponentProperties) {
 
 ### Avoid Assignment in conditions
 
-Please avoid any declaration or assignment of variabes inside a condition. This makes the code unecessarily complicated and hard to read.   
+Please try to avoid declaring or assigning variables inside conditions. It makes the code hard to read.
+
 Bad:
 ```typescript
 let i: number;
 
-if (i = 1) {
-    console.log("This will always print because the condition is always true.");
+if(i = 1) {
+    // ...
 }
 ```
 
@@ -153,8 +163,8 @@ Good:
 ```typescript
 let i: number;
 
-if (i != null) {
-    console.log("This will always print because the condition is always true.");
+if(i != null) {
+  i = 1;    
 }
 ```
 
@@ -190,8 +200,8 @@ Bad:
 ```
 
 - Do not write embedded comments
-  - Do not write comments between declaration of statement and opening curly brackets.
-  - Place comments above statements, or within statement body.
+- Do not write comments between declaration of statement and opening curly brackets
+- Place comments above statements, or within statement body
 
 Good:
 ```typescript
@@ -205,6 +215,7 @@ Bad:
 public method() { // This method does something..
 }
 ```
+
 ```typescript
 public method() {
 // This method does something..
@@ -216,29 +227,35 @@ For single line ```if``` and ```while``` statements, we use brackets.
 
 Bad:
 ```typescript
-if(something)
+if(condition)
     // Do something
 ```
 
 Good:
 ```typescript
-if(something) {
+if(condition) {
     // Do something
 }
 ```
 
 ### Variables
-
-Always use ```const``` or ```let``` to declare variables. Use const by default, unless a variable needs to be reassigned. Never use ```var```.
-```const``` and ```let``` are block scoped, like variables in most other languages. ```var``` in JavaScript is function scoped, which can cause difficult to understand bugs. Don't use it.
+Always use ```const``` or ```let``` to declare variables. 
+Use ```const``` by default, unless a variable needs to be reassigned. 
+Never use ```var```.
+```const``` and ```let``` are block scoped, like variables in most other languages. 
+```var``` in JavaScript is function scoped, which can cause difficult to understand bugs. 
 
 ### Comments
-
-Though a pain to write, comments are absolutely vital to keeping our code readable. But remember: while comments are very important, the best code is self-documenting. Giving sensible names to types and variables is much better than using obscure names that you must then explain through 
-comments. When writing your comments, write for your audience: the next contributor who will need to understand 
-your code. Be generous — the next one may be you!
+Though a pain to write, comments are absolutely vital to keeping our code readable. 
+But remember: while comments are very important, the best code is self-documenting. 
+Giving sensible names to types and variables is much better than using obscure names that you must then explain through 
+comments. 
+When writing your comments, write for your audience: the next contributor who will need to understand 
+your code. 
+Be generous — the next one may be you!
 
 ### Naming Conventions
-
-We strongly recommend to use descriptive variable names. Self-describing code doesn't need a comment. A single letter variable for example is not clear enough (except for cases such as ```i``` in ```for``` loops). 
-
+We strongly recommend to use descriptive variable names. 
+Self-describing code doesn't need a comment. 
+Single letter variables for examples is not clear enough (except for cases such as ```i``` in ```for``` loops). 
+Abbrivations are fine but we prefer to write everything out. 
