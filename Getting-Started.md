@@ -1,17 +1,40 @@
-# Backend 
+# Prerequestries
 
-### Go Installation
+### NX
+Make sure you have NX installed globally. Otherwise, you will always have to use npx nx to execute commands in the workspace.
+
+```
+npm i -g nx
+```
+
+We also recommend installing the [NX-Console Extension](https://nx.dev/getting-started/editor-setup). It allows you to easily navigate through all the commands in our project, so you don't have to memorize all the commands or search through the docs.
+
+### pnpm
+Make sure you have installed pnpm:
+```
+npm install -g pnpm
+```
+
+### HTTP Client
+If you want to send HTTP-Requests, we recommend using tools such as [Postman](https://www.postman.com/) or [Thunder Client](https://www.thunderclient.com/)
+
+### Go 
 Check, if you have installed go:
 ```
 go version
 ```
 
-If not, use the following commands:
+If you don't have Go installed, try the following commands:
 ```
-$ wget https://go.dev/dl/go1.20.4.linux-amd64.tar.gz
-$ tar -C /usr/local -xzf go1.20.4.linux-amd64.tar.gz
-$ sudo tar -C /usr/local -xzf go1.20.4.linux-amd64.tar.gz
-$ cd ~
+wget https://go.dev/dl/go1.20.4.linux-amd64.tar.gz
+```
+
+```
+tar -C /usr/local -xzf go1.20.4.linux-amd64.tar.gz
+```
+
+```
+sudo tar -C /usr/local -xzf go1.20.4.linux-amd64.tar.gz
 ```
 
 Open ```.bashrc``` and add the following lines to the end of the file:
@@ -21,60 +44,78 @@ export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
 ```
 
+# General Commands
+
+### Dependencies
+To install all dependencies, run:
+```
+pnpm install
+```
+
 ### Start Database
-From the command line in the directory containing ```docker-compose.yml```, type the following in order to run the PostgreSQL Database: 
+In order to
 ```
 docker compose up
 ```
-Then, go to ```backend``` and type:
+
+### Prettier
 ```
-go run .
+prettier . --write --tab-width 4
 ```
-Now you can send HTTP-Requests to the database. In order to send HTTP-Requests, we recommend using tools such as [Postman](https://www.postman.com/) or [Thunder Client](https://www.thunderclient.com/)
+
+### Project Graph
+You can view a graph of all tasks and dependencies in the workspace:
+```
+nx graph
+```
+
+# Backend
+
+### Install dependencies
+```
+nx run backend:tidy
+```
+
+### Build
+
+```
+nx run backend:build
+```
 
 ### Test
-To run all tests, run
 ```
-go test -v ./test
+nx run backend:test
+```
+
+### Run
+```
+nx run backend:serve
 ```
 
 ### Lint
-We use [Staticcheck](https://staticcheck.io/docs/). It will print any issues it finds, or nothing at all if your code is clean.
-
-If you want to manually run the static code analysis for all packages, run
 ```
-staticcheck ./...
+nx run backend:lint
 ```
 
-You can also run it for a single package with:
-```
-staticcheck .
-```
 
 # Frontend
 
-### Install/Update Dependencies
-
-To install or update your dependencies, run
+### Build
 ```
-yarn install
+nx run frontend:build
 ```
 
-### Start Development Server
-To start the development server for the Web-App, go to ```frontend/treasure-trove/``` and run
+### Test
 ```
-yarn run dev
+nx run frontend:test
 ```
 
-### Format 
-We use [Prettier](https://prettier.io/) for formatting: 
+### Run
 ```
-yarn prettier . --write --tab-width 4
+nx run frontend:serve
 ```
 
 ### Lint
-
-We use [EsLint]() for linting:
 ```
-yarn run eslint .
+nx run frontend:lint
 ```
