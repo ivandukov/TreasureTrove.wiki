@@ -53,7 +53,7 @@ pnpm install
 ```
 
 ### Start Database
-In order to
+In order to start the postgres database, run: 
 ```
 docker compose up
 ```
@@ -105,7 +105,7 @@ nx run backend:lint
 nx run frontend:build
 ```
 
-### Test
+### Test 
 ```
 nx run frontend:test
 ```
