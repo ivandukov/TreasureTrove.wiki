@@ -9,10 +9,26 @@ npm i -g nx
 
 We also recommend installing the [NX-Console Extension](https://nx.dev/getting-started/editor-setup). It allows you to easily navigate through all the commands in our project, so you don't have to memorize all the commands or search through the docs.
 
-### pnpm
+### pnpm 
 Make sure you have installed pnpm:
 ```
 npm install -g pnpm
+```
+
+### Node
+In case you have an old Node version, you can use [nvm](https://github.com/nvm-sh/nvm) to upgrade your node version.
+
+First, install ```nvm```
+```
+wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+```
+Then activate it: 
+```
+source ~/.bashrc
+```
+Get the latest node version: 
+```
+nvm install --lts
 ```
 
 ### HTTP Client
@@ -46,24 +62,25 @@ export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
 
 # General Commands
 
-### Dependencies
+### Dependencies 📦
 To install all dependencies, run:
 ```
 pnpm install
 ```
 
-### Start Database
-In order to start the postgres database, run: 
+### Start Database 🐳
+In order to start the postgres database, start the docker containers: 
 ```
-docker compose up
+docker-compose up
 ```
 
-### Prettier
+### Format 🧹
+To format the code, you can use [Prettier](https://prettier.io/): 
 ```
 prettier . --write --tab-width 4
 ```
 
-### Project Graph
+### Project Graph 📊
 You can view a graph of all tasks and dependencies in the workspace:
 ```
 nx graph
@@ -71,51 +88,50 @@ nx graph
 
 # Backend
 
-### Install dependencies
+### Install dependencies 📦
 ```
 nx run backend:tidy
 ```
 
-### Build
+### Build 🔨
 
 ```
 nx run backend:build
 ```
 
-### Test
+### Test 🧪
 ```
 nx run backend:test
 ```
 
-### Run
+### Run ▶️
 ```
 nx run backend:serve
 ```
 
-### Lint
+### Lint 🔎
 ```
 nx run backend:lint
 ```
 
-
 # Frontend
 
-### Build
+### Build 🔨
 ```
 nx run frontend:build
 ```
 
-### Test 
+### Test 🧪
 ```
 nx run frontend:test
 ```
 
-### Run
+### Run ▶️
 ```
 nx run frontend:serve
 ```
 
-### Lint
+### Lint 🔎
 ```
 nx run frontend:lint
 ```
