@@ -88,7 +88,7 @@ nx graph
 
 # Backend
 
-### Install dependencies 📦
+### Dependencies 📦
 ```
 nx run backend:tidy
 ```
