@@ -30,6 +30,8 @@ When opening a new branch, please use the following notation:
 feat/<issue-number>
 ```
 
+On the right side bar of the Issue page you can also create a new branch directly. 
+
 ### Commit Example
 ```
 refactor(backend): refactored main.go and documented code
