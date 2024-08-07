@@ -86,7 +86,7 @@ Try to avoid nesting components within each other.
 Every time the parent component is rendered, it will also redefine the child component, which means it gets a new memory adress and that can lead to performance issues and unpredictable behaviour.  
 
 <table>
-<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<thead><tr><th>❌ Bad</th><th>✅ Good</th></tr></thead>
 <tbody>
 <tr><td>
 
@@ -138,7 +138,7 @@ If you have too many parameters for a component, it can make the code look messy
 Instead, try declaring an interface for it.
 
 <table>
-<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<thead><tr><th>❌ Bad</th><th>✅ Good</th></tr></thead>
 <tbody>
 <tr><td>
 
@@ -175,7 +175,7 @@ Try to avoid declaring or assigning any variables inside conditions.
 It makes the code hard to read.
 
 <table>
-<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<thead><tr><th>❌ Bad</th><th>✅ Good</th></tr></thead>
 <tbody>
 <tr><td>
 
@@ -222,7 +222,7 @@ function foo(p1, p2) {
 - Begin single-line comments with a single space
 
 <table>
-<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<thead><tr><th>❌ Bad</th><th>✅ Good</th></tr></thead>
 <tbody>
 <tr><td>
 
@@ -244,7 +244,7 @@ function foo(p1, p2) {
 - Place comments above statements, or within statement body
 
 <table>
-<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<thead><tr><th>❌ Bad</th><th>✅ Good</th></tr></thead>
 <tbody>
 <tr><td>
 
@@ -269,7 +269,7 @@ public method() {
 For single line ```if``` and ```while``` statements, we use brackets.
 
 <table>
-<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<thead><tr><th>❌ Bad</th><th>✅ Good</th></tr></thead>
 <tbody>
 <tr><td>
 
