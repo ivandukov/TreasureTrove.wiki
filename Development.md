@@ -84,7 +84,12 @@ func foo(p1 int, p2 int) {
 ### Avoid Nesting
 Try to avoid nesting components within each other. 
 Every time the parent component is rendered, it will also redefine the child component, which means it gets a new memory adress and that can lead to performance issues and unpredictable behaviour.  
-Bad: 
+
+<table>
+<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<tbody>
+<tr><td>
+
 ```typescript
 function Parent() {
 
@@ -104,7 +109,8 @@ function Parent() {
 }
 ```
 
-Good: 
+</td><td>
+
 ```typescript
 function Child() {
    return (
@@ -124,18 +130,28 @@ function Parent() {
 }
 ```
 
+</td></tr>
+</tbody></table>
+
 ### Use Interfaces for Parameters
 If you have too many parameters for a component, it can make the code look messy. 
 Instead, try declaring an interface for it.
 
-Bad:
+<table>
+<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<tbody>
+<tr><td>
+
 ```typescript
-function MyComponent({firstName, lastName, id} : {firstName: string, lastName: string, id: int}) {
-    
+function MyComponent(
+   {firstName, lastName, id} : {firstName: string, lastName: string, id: int}
+) {
+    //...
 }
 ```
 
-Good:
+</td><td>
+
 ```typescript
 interface MyComponentProperties {
    firstName: string;
@@ -143,17 +159,28 @@ interface MyComponentProperties {
    id: int;
 }
 
-function MyComponent({firstName, lastName, id} : MyComponentProperties) {
-
+function MyComponent(
+   {firstName, lastName, id} : MyComponentProperties
+) {
+   //...
 }
 ```
 
+</td></tr>
+</tbody></table>
+
 ### Avoid Assignment in conditions
 
-Please try to avoid declaring or assigning variables inside conditions. It makes the code hard to read.
+Try to avoid declaring or assigning any variables inside conditions.
+It makes the code hard to read.
 
-Bad:
+<table>
+<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<tbody>
+<tr><td>
+
 ```typescript
+
 let i: number;
 
 if(i = 1) {
@@ -161,7 +188,8 @@ if(i = 1) {
 }
 ```
 
-Good:
+</td><td>
+
 ```typescript
 let i: number;
 
@@ -169,6 +197,9 @@ if(i != null) {
   i = 1;    
 }
 ```
+
+</td></tr>
+</tbody></table>
 
 ### Documentation
 When documenting Typescript code, we use the javadoc style (See also the official [JSDoc Reference](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html#type)): 
@@ -190,55 +221,73 @@ function foo(p1, p2) {
 - Do not add empty comments
 - Begin single-line comments with a single space
 
-Good:
-```typescript
-// single-line comment
-```
+<table>
+<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<tbody>
+<tr><td>
 
-Bad:
 ```typescript
 //single-line comment
 //  single-line comment
 ```
 
+</td><td>
+
+```typescript
+// single-line comment
+```
+</td></tr>
+</tbody></table>
+
 - Do not write embedded comments
 - Do not write comments between declaration of statement and opening curly brackets
 - Place comments above statements, or within statement body
 
-Good:
-```typescript
-// This method does something..
-public method() {
-}
-```
+<table>
+<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<tbody>
+<tr><td>
 
-Bad:
 ```typescript
 public method() { // This method does something..
 }
 ```
 
+</td><td>
+
+Good:
 ```typescript
-public method() {
 // This method does something..
+public method() {
 }
 ```
+
+</td></tr>
+</tbody></table>
 
 ### Indentation
 For single line ```if``` and ```while``` statements, we use brackets.
 
-Bad:
+<table>
+<thead><tr><th>Bad</th><th>Good</th></tr></thead>
+<tbody>
+<tr><td>
+
 ```typescript
 if(condition)
     // Do something
 ```
 
-Good:
+</td><td>
+
 ```typescript
 if(condition) {
     // Do something
 }
 ```
+
+</td></tr>
+</tbody></table>
 
 ### Variables
 Always use ```const``` or ```let``` to declare variables. 
