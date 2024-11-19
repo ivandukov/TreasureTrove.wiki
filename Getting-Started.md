@@ -1,4 +1,4 @@
-# Prerequestries
+# Prerequisites
 
 ### NX
 Make sure you have NX installed globally. Otherwise, you will always have to use npx nx to execute commands in the workspace.
